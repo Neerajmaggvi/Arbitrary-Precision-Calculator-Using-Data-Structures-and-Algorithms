@@ -1,6 +1,6 @@
 #include "apc.h"
 
-int main()
+int main(int argc, char * argv)
 {
 	/* Declare the pointers */
       
@@ -9,7 +9,7 @@ int main()
         Dlist *headR=NULL,*tailR=NULL;
 
 
-	char operator=argv[2][0];
+	char operator=argv[2];
 
 
 		switch (operator)

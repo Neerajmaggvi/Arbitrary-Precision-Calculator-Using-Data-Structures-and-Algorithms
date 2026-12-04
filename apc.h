@@ -1,4 +1,7 @@
 #include<stdio.h>
+#include<string.h>
+#include<ctype.h>
+#include"color.h"
 #ifndef APC_H
 #define APC_H
 
