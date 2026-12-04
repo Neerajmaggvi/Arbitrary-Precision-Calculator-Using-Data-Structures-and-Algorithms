@@ -47,4 +47,7 @@ int validate_operand(char *operand);
 // Insert last function prototype.
 void insert_last(Dlist **head, Dlist **tail, int data);
 
+// Insert first function prototyoe.
+void insert_first(Dlist **head, Dlist **tail, int data);
+
 #endif

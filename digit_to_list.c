@@ -22,31 +22,3 @@ void digit_to_list(Dlist **head1, Dlist **tail1,Dlist **head2, Dlist **tail2,cha
         insert_last(head2, tail2, data);
     }
 }
-
-void insert_last(Dlist **head, Dlist **tail, int data)
-{
-    // Create a new node 
-    Dlist *new = malloc(sizeof(Dlist));
-
-    if(new == NULL)
-    {
-        return;
-    }
-
-    new -> data = data;
-    new -> prev = NULL;
-    new -> next = NULL;
-
-    // If list is empty
-    if(*head == NULL)
-    {
-        *head = *tail = new;  
-        return; 
-    }
-    
-    // If list is not empty
-    new -> prev = *tail;
-    (*tail) -> next = new;
-    *tail = new;
-    return;
-}
