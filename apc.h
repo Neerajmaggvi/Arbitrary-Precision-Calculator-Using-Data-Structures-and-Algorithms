@@ -1,6 +1,7 @@
 #include<stdio.h>
 #include<string.h>
 #include<ctype.h>
+#include<stdlib.h>
 #include"color.h"
 #ifndef APC_H
 #define APC_H
@@ -33,9 +34,17 @@ int multiplication(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist
 /*Division */
 int division(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist **headR,Dlist **tailR);
 
-// Validation functions
-int validate_argc(int argc); // argument count.
-int validate_operator(char ch); // operator.
-int validate_operand(char *operand); // operand validation.
+// Validation functions.......
+// argument count.
+int validate_argc(int argc); 
+
+// operator.
+int validate_operator(char ch); 
+
+// operand validation.
+int validate_operand(char *operand);
+
+// Insert last function prototype.
+void insert_last(Dlist **head, Dlist **tail, int data);
 
 #endif

@@ -33,7 +33,7 @@ int validate_operator(char ch)
 
 int validate_operand(char *operand)
 {
-    static int count = 0;
+    static int count = 1;
     int i = 0;
 
     if(operand[0] == '+' && isdigit(operand[1]))
@@ -56,7 +56,7 @@ int validate_operand(char *operand)
         i++;
     }
 
-    printf(GREEN "[3]VALID NUMBER %d!\n" RESET, count);
+    printf(GREEN "[3.%d]VALID NUMBER %d!\n" RESET, count, count);
     count++;
     return SUCCESS;
 }
