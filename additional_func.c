@@ -52,3 +52,50 @@ void insert_first(Dlist **head, Dlist **tail, int data)
     *head = new;
     return;
 }
+
+int list_compare(Dlist *head1, Dlist *head2)
+{
+    int list1_count = 0;
+    int list2_count = 0;
+
+    Dlist *temp1 = head1;
+    Dlist *temp2 = head2;
+
+    while(temp1 != NULL)
+    {
+        list1_count++;
+        temp1 = temp1->next;
+    }
+
+    while(temp2 != NULL)
+    {
+        list2_count++;
+        temp2 = temp2->next;
+    }
+
+    if(list1_count > list2_count)
+    {
+        return 1;
+    }
+    else if(list1_count < list2_count)
+    {
+        return 0;
+    }
+
+    while(head1 != NULL)
+    {
+        if(head1->data > head2->data)
+        {
+            return 1;
+        }
+        else if(head1->data < head2->data)
+        {
+            return 0;
+        }
+
+        head1 = head1->next;
+        head2 = head2->next;
+    }
+
+    return -1;
+}
