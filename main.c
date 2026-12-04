@@ -3,10 +3,29 @@
 int main(int argc, char * argv)
 {
 	/* Declare the pointers */
-      
 	Dlist *head1=NULL, *tail1=NULL;
-        Dlist *head2=NULL, *tail2=NULL; 
-        Dlist *headR=NULL,*tailR=NULL;
+    Dlist *head2=NULL, *tail2=NULL; 
+    Dlist *headR=NULL,*tailR=NULL;
+
+	if(validate_argc(argc) == FAILURE)
+	{
+		return FAILURE;
+	}
+
+	if(validate_operator(argv[2]) == FAILURE)
+	{
+		return FAILURE;
+	}
+
+	if(validate_operand(argv[1]) == FAILURE)
+	{
+		return FAILURE;
+	}
+
+	if(validate_operand(argv[2]) == FAILURE)
+	{
+		return FAILURE;
+	}
 
 
 	char operator=argv[2];
