@@ -2,29 +2,31 @@
 
 int validate_argc(int argc)
 {
-    printf("COMMAND LINE ARGUMENTS VALIDATION\n");
+    printf("\n--------------------------------------------------\n");
+    printf("\tCOMMAND LINE ARGUMENTS VALIDATION\n");
+    printf("\n---------------------------------------------------\n");
     if(argc != 4)
     {
-        printf(RED "INVALID NUMBER OF ARGUMENTS\n" RESET);
+        printf(RED "[1]INVALID NUMBER OF ARGUMENTS\n" RESET);
         return FAILURE;
     }
     else
     {   
-        printf(GREEN "VALID NUMBER OF ARGUMENTS\n" RESET);
+        printf(GREEN "[1]VALID NUMBER OF ARGUMENTS\n" RESET);
         return SUCCESS;
     }
 }
 
 int validate_operator(char ch)
 {
-    if(ch == '+' || ch == '-' || ch == '*' || ch == '/')
+    if(ch == '+' || ch == '-' || ch == 'x' || ch == '/')
     {
-        printf(GREEN "VALID OPERATOR\n" RESET);
+        printf(GREEN "[2]VALID OPERATOR\n" RESET);
         return SUCCESS;
     }
     else
     {
-        printf(RED "INVALID OPERATOR RE-ENTER THE OPERATOR!\n" RESET);
+        printf(RED "[2]INVALID OPERATOR RE-ENTER THE OPERATOR!\n" RESET);
         return FAILURE;
     }
 }
@@ -47,14 +49,14 @@ int validate_operand(char *operand)
     {
         if(!isdigit(operand[i]))
         {
-            printf(RED "INVALID NUMERIC VALUES RE-ENTER THE NUMBERS!\n" RESET);
+            printf(RED "[3]INVALID NUMERIC VALUES RE-ENTER THE NUMBERS!\n" RESET);
             return FAILURE;
         }
 
         i++;
     }
 
-    printf(GREEN "VALID NUMBER %d!\n", count, RESET);
+    printf(GREEN "[3]VALID NUMBER %d!\n" RESET, count);
     count++;
     return SUCCESS;
 }

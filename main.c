@@ -1,6 +1,6 @@
 #include "apc.h"
 
-int main(int argc, char * argv)
+int main(int argc, char *argv[])
 {
 	/* Declare the pointers */
 	Dlist *head1=NULL, *tail1=NULL;
@@ -12,7 +12,7 @@ int main(int argc, char * argv)
 		return FAILURE;
 	}
 
-	if(validate_operator(argv[2]) == FAILURE)
+	if(validate_operator(argv[2][0]) == FAILURE)
 	{
 		return FAILURE;
 	}
@@ -22,19 +22,19 @@ int main(int argc, char * argv)
 		return FAILURE;
 	}
 
-	if(validate_operand(argv[2]) == FAILURE)
+	if(validate_operand(argv[3]) == FAILURE)
 	{
 		return FAILURE;
 	}
 
 
-	char operator=argv[2];
+	char operator=argv[2][0];
 
 
 		switch (operator)
 		{
 			case '+':
-                digit_to_list(&head1,&tail1,&head2,&tail2,argv);
+                digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
 				/* call the function to perform the addition operation */
                 addition(&head1,&tail1,&head2,&tail2,&headR,&tailR);
 				break;
