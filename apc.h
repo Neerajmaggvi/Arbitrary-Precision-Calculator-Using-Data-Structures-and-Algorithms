@@ -51,6 +51,9 @@ void insert_last(Dlist **head, Dlist **tail, int data);
 int insert_first(Dlist **head, Dlist **tail, int data);
 
 // Print list function
-void print_list(Dlist *head);
+void print_list(Dlist *head, int sign);
+
+// Compare functions
+int list_compare(Dlist *head1, Dlist *head2);
 
 #endif

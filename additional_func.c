@@ -1,5 +1,6 @@
 #include"apc.h"
 
+// Insert the digit at the last.
 void insert_last(Dlist **head, Dlist **tail, int data)
 {
     // Create a new node 
@@ -28,6 +29,7 @@ void insert_last(Dlist **head, Dlist **tail, int data)
     return;
 }
 
+// Insert the result at the first.
 int insert_first(Dlist **head, Dlist **tail, int data)
 {
     Dlist *new = malloc(sizeof(Dlist));
@@ -53,6 +55,7 @@ int insert_first(Dlist **head, Dlist **tail, int data)
     return SUCCESS;
 }
 
+// Function to compare.
 int list_compare(Dlist *head1, Dlist *head2)
 {
     int list1_count = 0;
@@ -100,13 +103,19 @@ int list_compare(Dlist *head1, Dlist *head2)
     return -1;
 }
 
-void print_list(Dlist *head)
+// Function to print the list.
+void print_list(Dlist *head, int sign)
 {
     printf("\n--------------------------------------\n");
     printf("\tRESULT FOR YOUR OPERATION\n");
     printf("-----------------------------------------\n");
 
     printf("Result----->");
+    if(sign == 1)
+    {
+        printf(GREEN "-" RESET);
+    }
+
     while(head != NULL)
     {
         printf(GREEN "%d"RESET, head -> data);

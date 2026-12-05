@@ -31,32 +31,36 @@ int main(int argc, char *argv[])
 	char operator=argv[2][0];
 
 
-		switch (operator)
+	switch (operator)
+	{
+		case '+':
+		/* This function will extract digits from strings and make a linked list */
+        digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
+		/* call the function to perform the addition operation */
+		int sign = 0;
+		if(addition(&head1,&tail1,&head2,&tail2,&headR,&tailR) == SUCCESS)
 		{
-			case '+':
-				/* This function will extract digits from strings and make a linked list */
-                digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
-				/* call the function to perform the addition operation */
-				if(addition(&head1,&tail1,&head2,&tail2,&headR,&tailR) == SUCCESS)
-				{
-					print_list(headR);
-				}
-				else
-				{
-					return FAILURE;
-				}
-				break;
-			case '-':	
-				/* call the function to perform the subtraction operation */
-				break;
-			case '*':	
-				/* call the function to perform the multiplication operation */
-				break;
-			case '/':	
-				/* call the function to perform the division operation */
-				break;
-			default:
-				printf("Invalid Input:-( Try again...\n");
+			print_list(headR, sign);
 		}
+		else
+		{
+			return FAILURE;
+		}
+		break;
+		case '-':	
+		/* This function will extract digits from strings and make a linked list */
+        digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
+		/* call the function to perform the subtraction operation */
+		subtraction(&head1,&tail1,&head2,&tail2,&headR,&tailR);
+		break;
+		case '*':	
+		/* call the function to perform the multiplication operation */
+		break;
+		case '/':	
+		/* call the function to perform the division operation */
+		break;
+		default:
+		printf("Invalid Input:-( Try again...\n");
+	}
 	return 0;
 }
