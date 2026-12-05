@@ -34,9 +34,17 @@ int main(int argc, char *argv[])
 		switch (operator)
 		{
 			case '+':
+				/* This function will extract digits from strings and make a linked list */
                 digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
 				/* call the function to perform the addition operation */
-                addition(&head1,&tail1,&head2,&tail2,&headR,&tailR);
+				if(addition(&head1,&tail1,&head2,&tail2,&headR,&tailR) == SUCCESS)
+				{
+					print_list(headR);
+				}
+				else
+				{
+					return FAILURE;
+				}
 				break;
 			case '-':	
 				/* call the function to perform the subtraction operation */

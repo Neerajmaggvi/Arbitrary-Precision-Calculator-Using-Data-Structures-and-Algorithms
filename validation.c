@@ -4,7 +4,7 @@ int validate_argc(int argc)
 {
     printf("\n--------------------------------------------------\n");
     printf("\tCOMMAND LINE ARGUMENTS VALIDATION\n");
-    printf("\n---------------------------------------------------\n");
+    printf("-----------------------------------------------------\n");
     if(argc != 4)
     {
         printf(RED "[1]INVALID NUMBER OF ARGUMENTS\n" RESET);

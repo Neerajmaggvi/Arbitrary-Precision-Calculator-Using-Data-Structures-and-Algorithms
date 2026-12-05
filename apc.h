@@ -48,6 +48,9 @@ int validate_operand(char *operand);
 void insert_last(Dlist **head, Dlist **tail, int data);
 
 // Insert first function prototyoe.
-void insert_first(Dlist **head, Dlist **tail, int data);
+int insert_first(Dlist **head, Dlist **tail, int data);
+
+// Print list function
+void print_list(Dlist *head);
 
 #endif

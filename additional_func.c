@@ -28,13 +28,13 @@ void insert_last(Dlist **head, Dlist **tail, int data)
     return;
 }
 
-void insert_first(Dlist **head, Dlist **tail, int data)
+int insert_first(Dlist **head, Dlist **tail, int data)
 {
     Dlist *new = malloc(sizeof(Dlist));
 
     if(new == NULL)
     {
-        return;
+        return FAILURE;
     }
 
     new -> data = data;
@@ -44,13 +44,13 @@ void insert_first(Dlist **head, Dlist **tail, int data)
     if(*head == NULL)
     {
         *head = *tail = new;
-        return;
+        return SUCCESS;
     }
 
     (*head) ->prev = new;
     new -> next = *head;
     *head = new;
-    return;
+    return SUCCESS;
 }
 
 int list_compare(Dlist *head1, Dlist *head2)
@@ -98,4 +98,20 @@ int list_compare(Dlist *head1, Dlist *head2)
     }
 
     return -1;
+}
+
+void print_list(Dlist *head)
+{
+    printf("\n--------------------------------------\n");
+    printf("\tRESULT FOR YOUR OPERATION\n");
+    printf("-----------------------------------------\n");
+
+    printf("Result----->");
+    while(head != NULL)
+    {
+        printf(GREEN "%d"RESET, head -> data);
+        head = head -> next;
+    }
+
+    printf("\n---------------------------------------------\n");
 }
