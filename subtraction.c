@@ -62,7 +62,17 @@ int subtraction(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist **
 			temp2 = temp2 -> prev;
 		}
 	}
-	
+
+	while(*headR != NULL && (*headR)->data == 0 && (*headR)->next != NULL)
+	{
+    	Dlist *temp = *headR;
+
+    	*headR = (*headR)->next;
+    	(*headR)->prev = NULL;
+
+    	free(temp);
+	}
+
 	print_list(*headR, sign);
 	return SUCCESS;
 }

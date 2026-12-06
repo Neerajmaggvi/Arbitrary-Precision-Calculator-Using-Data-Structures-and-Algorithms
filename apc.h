@@ -56,4 +56,7 @@ void print_list(Dlist *head, int sign);
 // Compare functions
 int list_compare(Dlist *head1, Dlist *head2);
 
+// Usage display message
+void print_usage(void);
+
 #endif

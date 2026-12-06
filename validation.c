@@ -8,6 +8,7 @@ int validate_argc(int argc)
     if(argc != 4)
     {
         printf(RED "[1]INVALID NUMBER OF ARGUMENTS\n" RESET);
+        print_usage();
         return FAILURE;
     }
     else
@@ -27,6 +28,7 @@ int validate_operator(char ch)
     else
     {
         printf(RED "[2]INVALID OPERATOR RE-ENTER THE OPERATOR!\n" RESET);
+        print_usage();
         return FAILURE;
     }
 }
@@ -50,6 +52,7 @@ int validate_operand(char *operand)
         if(!isdigit(operand[i]))
         {
             printf(RED "[3]INVALID NUMERIC VALUES RE-ENTER THE NUMBERS!\n" RESET);
+            print_usage();
             return FAILURE;
         }
 
