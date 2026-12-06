@@ -34,6 +34,8 @@ int multiplication(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist
 /*Division */
 int division(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist **headR,Dlist **tailR);
 
+//--------------------------------------------------------------------------------------------------------
+
 // Validation functions.......
 // argument count.
 int validate_argc(int argc); 
@@ -43,6 +45,8 @@ int validate_operator(char ch);
 
 // operand validation.
 int validate_operand(char *operand);
+
+//----------------------------------------------
 
 // Insert last function prototype.
 void insert_last(Dlist **head, Dlist **tail, int data);
@@ -58,5 +62,8 @@ int list_compare(Dlist *head1, Dlist *head2);
 
 // Usage display message
 void print_usage(void);
+
+// Delete list
+void delete_list(Dlist **head, Dlist **tail);
 
 #endif

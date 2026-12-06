@@ -124,3 +124,18 @@ void print_list(Dlist *head, int sign)
 
     printf("\n---------------------------------------------\n");
 }
+
+// Function to delete list.
+void delete_list(Dlist **head, Dlist **tail)
+{
+    Dlist *temp = NULL;
+
+    while(*head != NULL)
+    {
+        temp = *head;
+        *head = (*head)->next;
+        free(temp);
+    }
+
+    *tail = NULL;
+}
