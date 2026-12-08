@@ -66,4 +66,7 @@ void print_usage(void);
 // Delete list
 void delete_list(Dlist **head, Dlist **tail);
 
+// Function to remove leading zeros.
+void leading_zeros(Dlist **head, Dlist ** tail);
+
 #endif

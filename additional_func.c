@@ -139,3 +139,17 @@ void delete_list(Dlist **head, Dlist **tail)
 
     *tail = NULL;
 }
+
+// Function to remove leading zeros.
+void leading_zeros(Dlist **head, Dlist ** tail)
+{
+    while(*head != NULL && (*head) -> data == 0 && (*head) -> next != NULL)
+    {
+        Dlist *temp = *head;
+
+        *head = (*head) -> next;
+        (*head) -> prev = NULL;
+
+        free(temp);
+    }
+}

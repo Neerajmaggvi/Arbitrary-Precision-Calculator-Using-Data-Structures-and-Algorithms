@@ -53,8 +53,11 @@ int main(int argc, char *argv[])
 		/* call the function to perform the subtraction operation */
 		subtraction(&head1,&tail1,&head2,&tail2,&headR,&tailR);
 		break;
-		case '*':	
-		/* call the function to perform the multiplication operation */
+		case 'x':	
+		// Function that convert digits into nodes.
+		digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
+		// Function that perform multiplication operation.
+		multiplication(&head1, &tail1, &head2, &tail2, &headR, &tailR);
 		break;
 		case '/':	
 		/* call the function to perform the division operation */
