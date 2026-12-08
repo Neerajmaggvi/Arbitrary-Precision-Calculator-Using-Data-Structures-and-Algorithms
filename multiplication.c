@@ -1,9 +1,7 @@
 #include "apc.h"
 
 
-int multiplication(Dlist **head1, Dlist **tail1,
-                   Dlist **head2, Dlist **tail2,
-                   Dlist **headR, Dlist **tailR)
+int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, Dlist **headR, Dlist **tailR)
 {
     Dlist *headR1 = NULL;
     Dlist *tailR1 = NULL;
@@ -20,11 +18,15 @@ int multiplication(Dlist **head1, Dlist **tail1,
 
     /* Check if first number is zero */
     if ((*head1)->data == 0 && (*head1)->next == NULL)
-        return insert_first(headR, tailR, 0);
+    {
+		return insert_first(headR, tailR, 0);
+	}
 
     /* Check if second number is zero */
     if ((*head2)->data == 0 && (*head2)->next == NULL)
-        return insert_first(headR, tailR, 0);
+    {
+		return insert_first(headR, tailR, 0);
+	}
 
     int count = 0;
 
@@ -37,7 +39,6 @@ int multiplication(Dlist **head1, Dlist **tail1,
         int num2 = temp2->data;
         int carry = 0;
 
-        /* Add zeros for place-value shifting */
         for (int i = 0; i < count; i++)
         {
             insert_last(&headR2, &tailR2, 0);
@@ -90,9 +91,7 @@ int multiplication(Dlist **head1, Dlist **tail1,
             *headR = NULL;
             *tailR = NULL;
 
-            if (addition(&headR1, &tailR1,
-                         &headR2, &tailR2,
-                         headR, tailR) == FAILURE)
+            if (addition(&headR1, &tailR1,&headR2, &tailR2,headR, tailR) == FAILURE)
             {
                 delete_list(&headR1, &tailR1);
                 delete_list(&headR2, &tailR2);
