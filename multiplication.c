@@ -12,17 +12,14 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
     *headR = NULL;
     *tailR = NULL;
 
-    /* Check for empty input lists */
     if (*head1 == NULL || *head2 == NULL)
         return FAILURE;
 
-    /* Check if first number is zero */
     if ((*head1)->data == 0 && (*head1)->next == NULL)
     {
 		return insert_first(headR, tailR, 0);
 	}
 
-    /* Check if second number is zero */
     if ((*head2)->data == 0 && (*head2)->next == NULL)
     {
 		return insert_first(headR, tailR, 0);
@@ -44,7 +41,6 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
             insert_last(&headR2, &tailR2, 0);
         }
 
-        /* Multiply digits */
         while (temp1 != NULL)
         {
             int num1 = temp1->data;
@@ -64,7 +60,6 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
             temp1 = temp1->prev;
         }
 
-        /* Insert remaining carry */
         if (carry != 0)
         {
             if (insert_first(&headR2, &tailR2, carry) == FAILURE)
@@ -77,7 +72,6 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
 
         leading_zeros(&headR2, &tailR2);
 
-        /* First partial product */
         if (headR1 == NULL)
         {
             headR1 = headR2;
@@ -105,7 +99,6 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
             headR1 = *headR;
             tailR1 = *tailR;
 
-            /* Reset output pointers after transferring */
             *headR = NULL;
             *tailR = NULL;
         }
@@ -116,7 +109,6 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
 
     leading_zeros(&headR1, &tailR1);
 
-    /* Transfer final result */
     *headR = headR1;
     *tailR = tailR1;
 
