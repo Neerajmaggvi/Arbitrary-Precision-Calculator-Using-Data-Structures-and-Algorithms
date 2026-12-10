@@ -26,8 +26,7 @@ int subtraction(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist **
         {
             return FAILURE;
         }
-
-        print_list(*headR, 0);
+		
         return SUCCESS;
     }
 
@@ -73,6 +72,5 @@ int subtraction(Dlist **head1,Dlist **tail1,Dlist **head2,Dlist **tail2,Dlist **
     	free(temp);
 	}
 
-	print_list(*headR, sign);
-	return SUCCESS;
+	return sign;
 }

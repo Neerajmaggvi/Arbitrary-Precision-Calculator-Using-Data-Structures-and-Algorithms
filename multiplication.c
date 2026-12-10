@@ -120,7 +120,5 @@ int multiplication(Dlist **head1, Dlist **tail1, Dlist **head2, Dlist **tail2, D
     *headR = headR1;
     *tailR = tailR1;
 
-	print_list(*headR, 0);
-
     return SUCCESS;
 }

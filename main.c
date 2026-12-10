@@ -7,22 +7,22 @@ int main(int argc, char *argv[])
     Dlist *head2=NULL, *tail2=NULL; 
     Dlist *headR=NULL,*tailR=NULL;
 
-	if(validate_argc(argc) == FAILURE)
+	if(validate_argc(argc) == FAILURE) // Check for argc count
 	{
 		return FAILURE;
 	}
 
-	if(validate_operator(argv[2][0]) == FAILURE)
+	if(validate_operator(argv[2][0]) == FAILURE) // check for operator
 	{
 		return FAILURE;
 	}
 
-	if(validate_operand(argv[1]) == FAILURE)
+	if(validate_operand(argv[1]) == FAILURE) // check operand 1
 	{
 		return FAILURE;
 	}
 
-	if(validate_operand(argv[3]) == FAILURE)
+	if(validate_operand(argv[3]) == FAILURE) // check operand 2
 	{
 		return FAILURE;
 	}
@@ -34,33 +34,24 @@ int main(int argc, char *argv[])
 	switch (operator)
 	{
 		case '+':
-		/* This function will extract digits from strings and make a linked list */
-        digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
-		/* call the function to perform the addition operation */
-		int sign = 0;
-		if(addition(&head1,&tail1,&head2,&tail2,&headR,&tailR) == SUCCESS)
-		{
-			print_list(headR, sign);
-		}
-		else
-		{
-			return FAILURE;
-		}
+        digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]); // Strings to list
+		addition(&head1,&tail1,&head2,&tail2,&headR,&tailR); // Addition function
+		print_list(headR, 0); // Print function
 		break;
 		case '-':	
-		/* This function will extract digits from strings and make a linked list */
-        digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
-		/* call the function to perform the subtraction operation */
-		subtraction(&head1,&tail1,&head2,&tail2,&headR,&tailR);
+        digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]); // Strings to list
+		int sign = subtraction(&head1,&tail1,&head2,&tail2,&headR,&tailR); // Subtraction function
+		print_list(headR, sign); // Print function
 		break;
 		case 'x':	
-		// Function that convert digits into nodes.
-		digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]);
-		// Function that perform multiplication operation.
-		multiplication(&head1, &tail1, &head2, &tail2, &headR, &tailR);
+		digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]); // Strings to list
+		multiplication(&head1, &tail1, &head2, &tail2, &headR, &tailR); // Multiplication
+		print_list(headR, 0);  // Print function
 		break;
 		case '/':	
-		/* call the function to perform the division operation */
+		digit_to_list(&head1,&tail1,&head2,&tail2,argv[1], argv[3]); // Strings to list
+		division(&head1, &tail1, &head2, &tail2, &headR, &tailR); // Division Function
+		print_list(headR, 0);  // Print function
 		break;
 		default:
 		printf("Invalid Input:-( Try again...\n");
